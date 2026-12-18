@@ -711,7 +711,7 @@ body:after{
   from{transform:translate3d(-3%,2%,0) rotate(-8deg) scale(.92)}
   to{transform:translate3d(38vw,-18vh,0) rotate(18deg) scale(1.12)}
 }
-canvas#sky{position:fixed;inset:0;width:100%;height:100%;z-index:1}
+canvas#sky{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 .start-overlay{
   position:fixed;
   inset:0;
@@ -947,7 +947,7 @@ canvas#sky{position:fixed;inset:0;width:100%;height:100%;z-index:1}
   padding:max(64px,env(safe-area-inset-top)) 18px max(32px,env(safe-area-inset-bottom));
   text-align:center;
   z-index:2;
-  pointer-events:none;
+  pointer-events:auto;
 }
 .scene.on{display:flex;animation:in .65s cubic-bezier(.22,.8,.28,1)}
 .box{
