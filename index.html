@@ -1079,6 +1079,7 @@ button.ghost{background:var(--surface);box-shadow:none}
 /* kunci tanggal lahir */
 .birth-lock{width:min(320px,100%);display:flex;flex-direction:column;gap:12px}
 .birth-lock input{height:52px;text-align:center}
+.birth-date-hint{font-weight:700;color:var(--pink)}
 .birth-lock input,.pin-birth{
   font-family:"Courier New",monospace;
   letter-spacing:.18em;
@@ -1311,6 +1312,7 @@ input:focus,textarea:focus{border-color:rgba(169,95,103,.68);background:#fffaf0;
   <h1>Untuk Milea, dari Dilan</h1>
   <p>Ada kaset kecil berisi kenangan dan satu kejutan untukmu. Masukkan tanggal lahirmu, lalu putar cerita kita.</p>
   <div class="birth-lock">
+    <p id="birthDateHint" class="birth-date-hint"></p>
     <label for="birthUnlock">Tanggal lahirmu (tanggal-bulan)</label>
     <input id="birthUnlock" class="pin-birth" type="text" inputmode="numeric" maxlength="5" placeholder="TT-BB" autocomplete="off" required>
     <button id="unlock" type="button">Putar kaset kenangan</button>
@@ -1467,6 +1469,7 @@ const EXTRA={
 // Ini hanya penghalang ringan; ada ±366 kemungkinan PIN, jadi bukan keamanan sungguhan.
 let C=JSON.parse($('#cfg').textContent);
 if(!C.final){try{const s=localStorage.getItem('bday-cfg');if(s)C={...C,...JSON.parse(s)}}catch(e){}}
+$('#birthDateHint').textContent=new Date(`${C.birth}T00:00:00`).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
 const state={prize:'',wish:''};
 try{state.wish=localStorage.getItem('birthday-wish')||''}catch(e){}
 const rand=(a,b)=>a+Math.random()*(b-a);
